@@ -914,6 +914,15 @@ p {
   display: block;
 }
 
+/* Label artwork must stay whole, so letterbox it instead of cropping */
+.shop-card-media--contain {
+  background-color: #000000;
+}
+
+.shop-card-media--contain img {
+  object-fit: contain;
+}
+
 .shop-card-content {
   padding: 1.5rem;
   display: flex;
@@ -946,6 +955,57 @@ p {
 @media (max-width: 640px) {
   .shop-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+.shop-tour {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  max-width: 860px;
+  margin: 3rem auto 0;
+  padding: 2rem;
+  background-color: var(--color-bg-light);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.shop-tour-text {
+  flex: 1;
+}
+
+.shop-tour-text address {
+  font-style: normal;
+  color: var(--color-text-light);
+  margin-bottom: 1.5rem;
+}
+
+.shop-tour-video {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background-color: #000000;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 768px) {
+  .shop-tour {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem 0.5rem 0.5rem;
+    text-align: center;
+  }
+}
+
+/* Phone held sideways: keep the whole video on screen */
+@media (orientation: landscape) and (max-height: 500px) {
+  .shop-tour-video {
+    width: auto;
+    height: 75vh;
   }
 }
 
